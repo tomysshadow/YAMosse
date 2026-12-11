@@ -683,9 +683,8 @@ def make_treeview(frame, name='', columns=None, items=None, show=None,
   def insert(items, parent=''):
     if items is None: return
     
-    # items may be a dictionary with custom child IDs
-    # or a sequence, where the IDs are auto generated
-    for child, insertion in yamosse_utils.dict_enumerate(items).items():
+    # items is a dictionary with custom child IDs
+    for child, insertion in items.items():
       insertion = insertion.copy() # so we don't modify items dict passed in
       children = insertion.pop('children', None)
       
